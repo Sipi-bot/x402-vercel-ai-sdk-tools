@@ -49,6 +49,8 @@ Transaction: 0x...
 Explorer: https://basescan.org/tx/0x...
 ```
 
+A real run of this command on 11 Dec 2026 paid Blockchain IQ $0.01 on Base: [0xe6e613ae14e785f7cdfe56241bc5c44bff25df589094eea294d6224b762975de](https://basescan.org/tx/0xe6e613ae14e785f7cdfe56241bc5c44bff25df589094eea294d6224b762975de).
+
 `npm run paid-call` exits with code 0 only when the payment settled and a transaction hash came back. The budget is set to exactly $0.01, so it cannot pay twice.
 
 ## Use it in your agent
