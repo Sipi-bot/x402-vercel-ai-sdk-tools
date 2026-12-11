@@ -17,7 +17,7 @@ Not an official Blockchain IQ package. Market data and analysis, not investment 
 Requirements: Node.js 20.18 or newer, npm.
 
 ```bash
-git clone https://github.com/<owner>/x402-vercel-ai-sdk-tools.git
+git clone https://github.com/Sipi-bot/x402-vercel-ai-sdk-tools.git
 cd x402-vercel-ai-sdk-tools
 npm install
 npm test            # offline, no wallet, no network: 28 tests
