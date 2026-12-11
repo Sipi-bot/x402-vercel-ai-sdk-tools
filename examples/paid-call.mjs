@@ -36,6 +36,7 @@ const r = await tools.biq_trade_window.execute({}, { toolCallId: "paid-call", me
 
 if (!r.ok) {
   console.error(`Failed: ${r.error.code}: ${r.error.message}`);
+  if (/insufficient_funds/.test(r.error.message)) console.error(`Hint: send at least 0.01 USDC on Base to ${signer.address}.`);
   process.exit(1);
 }
 const w = r.data;

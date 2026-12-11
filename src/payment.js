@@ -177,9 +177,16 @@ export function createPayer(opts = {}) {
       release();
       let reason = "";
       try {
-        const body = await res.json();
-        reason = body?.error ? ` Server said: ${body.error}` : "";
+        const hdr = res.headers.get("payment-required");
+        const pr = hdr ? JSON.parse(Buffer.from(hdr, "base64").toString("utf8")) : null;
+        if (pr?.error) reason = ` Server said: ${pr.error}`;
       } catch {}
+      if (!reason) {
+        try {
+          const body = await res.json();
+          if (body?.error) reason = ` Server said: ${typeof body.error === "string" ? body.error : JSON.stringify(body.error)}`;
+        } catch {}
+      }
       if (!signer) {
         throw new BiqToolError(ERROR_CODES.NO_WALLET, "This resource is paid. Pass a viem account (e.g. from AGENT_PRIVATE_KEY) holding a little USDC on Base.");
       }
