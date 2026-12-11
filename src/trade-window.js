@@ -4,6 +4,8 @@
  * This is a scheduling heuristic, not investment advice.
  */
 
+const round = (n, d) => (typeof n === "number" && Number.isFinite(n) ? Number(n.toFixed(d)) : n);
+
 /** Offset in minutes of America/New_York from UTC at a given instant (DST aware). */
 function newYorkOffsetMinutes(date) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -74,7 +76,7 @@ export function assessTradeWindow(brief, opts = {}) {
   }
   if (bigMoves.length) {
     if (window === "clear") window = "caution";
-    for (const c of bigMoves) reasons.push(`${String(c.symbol).toUpperCase()} moved ${c.change24h > 0 ? "+" : ""}${c.change24h}% in 24h`);
+    for (const c of bigMoves) reasons.push(`${String(c.symbol).toUpperCase()} moved ${c.change24h > 0 ? "+" : ""}${round(c.change24h, 1)}% in 24h`);
   }
   if (window === "clear") reasons.push(`No importance ${minImportance}+ events in the next ${horizonHours}h and no 24h move of ${bigMovePct}% or more`);
 
@@ -84,7 +86,7 @@ export function assessTradeWindow(brief, opts = {}) {
     nextEvent: next
       ? { title: next.title, category: next.category ?? null, importance: next.importance, atUtc: next.at.toISOString(), hoursUntil: Number(next.hoursUntil.toFixed(2)), timeKnown: next.timeKnown }
       : null,
-    coins: coins.map((c) => ({ symbol: c.symbol, price: c.price, change24h: c.change24h })),
+    coins: coins.map((c) => ({ symbol: c.symbol, price: round(c.price, c.price >= 1 ? 2 : 4), change24h: round(c.change24h, 2) })),
     flags: Array.isArray(brief?.flags) ? brief.flags : [],
     asOf: brief?.asOf ?? null,
     settings: { horizonHours, bufferHours, minImportance, bigMovePct },
